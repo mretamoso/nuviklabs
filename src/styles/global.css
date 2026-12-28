@@ -2063,6 +2063,12 @@ dialog h2,
   color: #fff;
   font-weight: 800;
 }
+.analytics-settings {
+  font-size: .75rem;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 .service-quote {
   margin-top: clamp(24px, 4vw, 48px);

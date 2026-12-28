@@ -11,6 +11,7 @@ import FAQ from '../components/FAQ.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import Dialogs from '../components/Dialogs.astro';
+import AnalyticsConsent from '../components/AnalyticsConsent.astro';
 interface Props {
   en?: boolean;
 }
@@ -36,5 +37,6 @@ const { en = false } = Astro.props;
     <Footer en={en} />
     <Dialogs en={en} />
     <script src="../scripts/app.js"></script>
+    <AnalyticsConsent en={en} />
   </body>
 </html>

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { logo } from '../brand';
+import AnalyticsConsent from '../components/AnalyticsConsent.astro';
 interface Props {
   en?: boolean;
 }
@@ -32,7 +33,11 @@ const t = (es: string, english: string) => (en ? english : es);
         <a class="button" href={en ? '/en/' : '/'}>
           {t('Volver al inicio', 'Back to home')}
         </a>
+        <button type="button" class="analytics-settings" data-analytics-settings hidden>
+          {t('Preferencias de analítica', 'Analytics preferences')}
+        </button>
       </div>
     </main>
+    <AnalyticsConsent en={en} />
   </body>
 </html>

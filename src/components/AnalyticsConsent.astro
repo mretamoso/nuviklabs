@@ -1,0 +1,78 @@
+---
+interface Props {
+  en?: boolean;
+}
+const { en = false } = Astro.props;
+const t = (es: string, english: string) => (en ? english : es);
+---
+
+<aside class="analytics-consent" data-analytics-panel hidden aria-labelledby="analytics-title">
+  <strong id="analytics-title">{t('Preferencias de analítica', 'Analytics preferences')}</strong>
+  <p>
+    {t(
+      'Usamos Google Analytics, si lo autorizas, para medir visitas y mejorar nuestros servicios. No enviamos los detalles de tus cotizaciones.',
+      'With your permission, we use Google Analytics to measure visits and improve our services. We do not send your quote details.',
+    )}
+  </p>
+  <div class="analytics-actions">
+    <button type="button" data-analytics-reject>
+      {t('Rechazar', 'Decline')}
+    </button>
+    <button type="button" data-analytics-accept>
+      {t('Aceptar analítica', 'Accept analytics')}
+    </button>
+  </div>
+</aside>
+<script>
+  import { initAnalytics } from '../scripts/analytics.js';
+  initAnalytics();
+</script>
+<style>
+  .analytics-consent {
+    position: fixed;
+    inset: auto auto max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    z-index: 30;
+    width: min(390px, calc(100% - 32px));
+    padding: 20px;
+    border: 1px solid #ffffff30;
+    background: #151515;
+    color: #faf8f5;
+    box-shadow: 0 10px 40px #0009;
+    border-radius: 8px;
+  }
+  .analytics-consent[hidden] {
+    display: none;
+  }
+  .analytics-consent strong {
+    font-size: 1rem;
+  }
+  .analytics-consent p {
+    font-size: 0.875rem;
+    color: #d3d0cd;
+    margin: 8px 0 16px;
+    line-height: 1.5;
+  }
+  .analytics-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .analytics-actions button {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #ffffff42;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    text-align: center;
+  }
+  .analytics-actions button[data-analytics-accept] {
+    background: #ff6319;
+    color: #080808;
+    font-weight: 700;
+    border-color: #ff6319;
+  }
+  .analytics-actions button:focus-visible {
+    outline: 2px solid #faf8f5;
+    outline-offset: 3px;
+  }
+</style>

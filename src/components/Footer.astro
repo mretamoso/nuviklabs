@@ -19,6 +19,9 @@ const t = (es: string, english: string) => (en ? english : es);
     <small class="footer-copyright">
       ©{year} <strong>Nuvik Labs</strong>
     </small>
+    <button type="button" class="analytics-settings" data-analytics-settings hidden>
+      {t('Preferencias de analítica', 'Analytics preferences')}
+    </button>
   </div>
   <a href="#inicio">
     {t('Volver arriba', 'Back to top')}{' '}

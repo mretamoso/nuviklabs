@@ -1,5 +1,6 @@
 import { config, whatsapp } from '../config.js';
 import { isValidBudget } from '../budget.js';
+import { track as trackAnalytics } from './analytics.js';
 const english = document.documentElement.lang === 'en';
 const lang = document.getElementById('lang');
 function syncLanguageLink() {
@@ -266,8 +267,10 @@ let step = 0;
 let returnToReview = false;
 let origin;
 let entry;
+let quoteCompleted = false;
 
 function startQuote(context) {
+  quoteCompleted = false;
   draft = {
     context,
     service: -1,
@@ -285,6 +288,7 @@ function startQuote(context) {
 }
 
 function openQuote(trigger, service = -1, project = '') {
+  trackAnalytics('quote_start', { service: catalog[service]?.key });
   origin = trigger;
   entry = { service, project };
   quote.showModal();
@@ -338,6 +342,7 @@ all('.service-open').forEach((button) => {
   const service = catalog[index];
   button.hidden = false;
   button.onclick = () => {
+    trackAnalytics('service_view', { service: service.key });
     serviceTitle.textContent = service.name;
     serviceText.textContent = service.text;
     serviceIcon.setAttribute('href', '#service-' + service.key);
@@ -618,6 +623,10 @@ function showBudget() {
 }
 
 function showReview() {
+  if (!quoteCompleted) {
+    quoteCompleted = true;
+    trackAnalytics('quote_complete', { service: catalog[draft.service]?.key });
+  }
   const message = [
     T('Hola, Nuvik Labs. Quisiera una cotización.', 'Hi Nuvik Labs, I would like a quote.'),
     T('Servicio: ', 'Service: ') + catalog[draft.service].name,

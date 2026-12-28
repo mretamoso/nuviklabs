@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { logo } from '../brand';
+import AnalyticsConsent from '../components/AnalyticsConsent.astro';
 ---
 
 <!doctype html>
@@ -24,7 +25,11 @@ import { logo } from '../brand';
         <a class="button" href="/">
           Volver al inicio
         </a>
+        <button type="button" class="analytics-settings" data-analytics-settings hidden>
+          Preferencias de analítica
+        </button>
       </div>
     </main>
+    <AnalyticsConsent />
   </body>
 </html>

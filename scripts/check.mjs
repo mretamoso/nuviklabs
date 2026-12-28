@@ -110,6 +110,9 @@ for (const [path, lang, headline] of [
   contains('class="hero-demo-link" href="#servicios"');
   contains('<dialog id="service" aria-labelledby="service-title"');
   contains('aria-describedby="send-note"');
+  contains('data-analytics-panel');
+  contains('data-analytics-settings');
+  assert.doesNotMatch(html, /<script[^>]+src="https:\/\/www\.googletagmanager\.com/);
   for (const [, phone, msg] of links) {
     assert.equal(phone, config.whatsapp);
     assert.ok(decodeURIComponent(msg).startsWith(lang === 'en' ? 'Hi Nuvik' : 'Hola, Nuvik'));
@@ -128,4 +131,5 @@ for (const [path, lang, headline] of [
   console.log('OK ' + path + '  SEO, idioma, imágenes, enlaces, WhatsApp y primera carga');
 }
 console.log('OK sitemap, robots, tarjeta social y página 404');
+await import('./check-analytics.mjs');
 
