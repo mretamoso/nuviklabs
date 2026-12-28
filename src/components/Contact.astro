@@ -1,0 +1,44 @@
+---
+import { whatsapp } from '../config.js';
+interface Props {
+  en: boolean;
+}
+const { en } = Astro.props;
+const t = (es: string, english: string) => (en ? english : es);
+---
+
+<section class="closing wrap" id="contacto">
+  <!-- prettier-ignore -->
+  <h2>{t('¿Qué tienes en mente?', 'What do you have in mind?')}</h2>
+  <p>
+    {t(
+      'Cuéntanos qué quieres resolver y quién lo usará. Si tienes una fecha en mente, inclúyela.',
+      'Tell us what you want to solve and who will use it. Include a target date if you have one.',
+    )}
+  </p>
+  <div class="actions">
+    <a
+      target="_blank"
+      rel="noopener noreferrer"
+      class="button"
+      href={whatsapp(
+        t(
+          'Hola, Nuvik Labs. Quisiera cotizar un proyecto. ¿Qué información necesitan para preparar una propuesta?',
+          'Hi Nuvik Labs, I would like a quote for a project. What information do you need to prepare a proposal?',
+        ),
+      )}
+    >
+      <svg class="icon" aria-hidden="true">
+        <use href="#wa" />
+      </svg>
+      {t('Escribir por WhatsApp', 'Chat on WhatsApp')}
+    </a>
+    <button class="secondary quote-open" aria-haspopup="dialog">
+      {t('Armar mi cotización', 'Request a quote')}{' '}
+      <svg class="icon action-arrow" aria-hidden="true" focusable="false">
+        <use href="#arrow" />
+      </svg>
+    </button>
+  </div>
+  <div class="contacts"></div>
+</section>

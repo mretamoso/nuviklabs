@@ -1,0 +1,43 @@
+---
+interface Props {
+  en: boolean;
+  variant: 'web' | 'software' | 'automation';
+}
+const { en, variant } = Astro.props;
+const t = (es: string, english: string) => (en ? english : es);
+const examples = {
+  web: {
+    title: t('Catálogo en línea', 'Online catalog'),
+    subject: t('Café de origen', 'Single-origin coffee'),
+    detail: t('Cusco · Bolsa de 250 g', 'Cusco · 250 g bag'),
+    outcome: 'S/ 32.00',
+  },
+  software: {
+    title: t('Tablero de tareas', 'Task board'),
+    subject: t('Revisar acabados', 'Review finishes'),
+    detail: t('Sofía Torres · Lunes', 'Sofía Torres · Monday'),
+    outcome: t('En curso', 'In progress'),
+  },
+  automation: {
+    title: t('De factura PDF a registro', 'From PDF invoice to record'),
+    subject: t('Factura F001-0248', 'Invoice F001-0248'),
+    detail: t('Total registrado · S/ 128.00', 'Recorded total · S/ 128.00'),
+    outcome: t('Para revisión', 'Ready for review'),
+  },
+};
+const { title, subject, detail, outcome } = examples[variant];
+---
+
+<figure class="service-example">
+  <figcaption>
+    {title}
+    <span>{t('Ejemplo', 'Example')}</span>
+  </figcaption>
+  <div class="example-detail">
+    <div>
+      <strong>{subject}</strong>
+      <span>{detail}</span>
+    </div>
+    <span class="example-outcome">{outcome}</span>
+  </div>
+</figure>

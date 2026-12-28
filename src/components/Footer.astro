@@ -1,0 +1,29 @@
+---
+import { logo } from '../brand';
+interface Props {
+  en: boolean;
+}
+const { en } = Astro.props;
+const year = new Date().getUTCFullYear();
+const t = (es: string, english: string) => (en ? english : es);
+---
+
+<footer class="wrap">
+  <a href="#inicio" class="brand">
+    <span class="brand-art">
+      <img width="560" height="149" src={logo} alt="Nuvik Labs" />
+    </span>
+  </a>
+  <div class="footer-credit">
+    <small>{t('Lima, Perú', 'Lima, Peru')}</small>
+    <small class="footer-copyright">
+      ©{year} <strong>Nuvik Labs</strong>
+    </small>
+  </div>
+  <a href="#inicio">
+    {t('Volver arriba', 'Back to top')}{' '}
+    <svg class="icon up" aria-hidden="true">
+      <use href="#down" />
+    </svg>
+  </a>
+</footer>

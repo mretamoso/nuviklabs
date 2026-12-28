@@ -1,0 +1,98 @@
+---
+import { whatsapp } from '../config.js';
+interface Props {
+  en: boolean;
+}
+const { en } = Astro.props;
+const t = (es: string, english: string) => (en ? english : es);
+const services = [
+  {
+    title: t('Diseño web', 'Web design'),
+    key: 'web',
+    description: t(
+      'Diseñamos tu web para que tus clientes entiendan qué ofreces y encuentren cómo contactarte.',
+      'We design your website so customers can see what you offer and get in touch.',
+    ),
+  },
+  {
+    title: t('Mantenimiento de aplicaciones', 'Application maintenance'),
+    key: 'maintenance',
+    description: t(
+      'Actualizamos aplicaciones que ya usas, corregimos errores y revisamos qué mejoras necesita tu equipo.',
+      'We update the apps you already use, fix bugs, and identify what improvements your team needs.',
+    ),
+  },
+  {
+    title: t('Software a medida', 'Custom software'),
+    key: 'software',
+    description: t(
+      'Partimos de cómo trabaja tu equipo y creamos una aplicación para organizar pedidos, tareas o inventario en un solo lugar.',
+      'We learn how your team works and build an app around it, so you can manage orders, tasks or inventory in one place.',
+    ),
+  },
+  {
+    id: 'ia',
+    title: t('Digitalización y automatización', 'Digitization and automation'),
+    key: 'automation',
+    description: t(
+      'Pasamos tus registros a formato digital y conectamos las herramientas que usas para que tu equipo deje de copiar los mismos datos a mano.',
+      'We digitize your records and connect the tools you already use so your team can stop entering the same information by hand.',
+    ),
+  },
+] as const;
+---
+
+<section class="block wrap" id="servicios">
+  <div class="heading">
+    <h2>{t('Nuestros servicios', 'Our services')}</h2>
+    <p>
+      {t(
+        'Podemos empezar desde cero o integrar una nueva herramienta con los sistemas que ya usas.',
+        'We can start from scratch or connect new tools to the systems you already use.',
+      )}
+    </p>
+  </div>
+  <div class="services">
+    {services.map((service) => (
+      <article id={'id' in service ? service.id : undefined}>
+        <svg class="service-icon" aria-hidden="true" focusable="false">
+          <use href={'#service-' + service.key} />
+        </svg>
+        <div class="service-description">
+          <h3>{service.title}</h3>
+          <p>{service.description}</p>
+        </div>
+        <button
+          type="button"
+          class="service-open"
+          data-service={service.key}
+          aria-controls="service"
+          aria-haspopup="dialog"
+          aria-label={t('Ver detalles de ', 'View details for ') + service.title}
+          hidden
+        >
+          <span aria-hidden="true">+</span>
+        </button>
+      </article>
+    ))}
+  </div>
+  <div class="service-quote">
+    <a
+      class="button quote-open"
+      aria-haspopup="dialog"
+      href={whatsapp(
+        t(
+          'Hola, Nuvik Labs. Quisiera cotizar un proyecto.',
+          'Hi Nuvik Labs, I would like a quote for a project.',
+        ),
+      )}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {t('Cotizar un proyecto', 'Request a quote')}{' '}
+      <svg class="icon action-arrow" aria-hidden="true" focusable="false">
+        <use href="#arrow" />
+      </svg>
+    </a>
+  </div>
+</section>

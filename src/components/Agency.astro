@@ -1,0 +1,76 @@
+---
+interface Props {
+  en: boolean;
+}
+const { en } = Astro.props;
+const t = (es: string, english: string) => (en ? english : es);
+---
+
+<section class="block wrap" id="agencia">
+  <div class="heading">
+    <!-- prettier-ignore -->
+    <h2>{t('¿Por qué Nuvik Labs?', 'Why Nuvik Labs?')}</h2>
+    <p>
+      {t(
+        'Somos una agencia de tecnología y transformación digital en Lima. Trabajamos con negocios y equipos dentro y fuera del Perú.',
+        'We are a technology and digital transformation agency in Lima. We work with businesses in Peru and around the world.',
+      )}
+    </p>
+  </div>
+  <div class="difference">
+    <div class="stage" aria-hidden="true">
+      <span class="parts"></span>
+    </div>
+    <div class="reasons">
+      <article>
+        <h3>{t('Trato directo', 'Direct communication')}</h3>
+        <p>
+          {t(
+            'Hablas con quien desarrolla tu proyecto. Puedes revisar avances y resolver dudas sin intermediarios.',
+            'Talk to the developer working on your project. Review progress and get answers directly.',
+          )}
+        </p>
+      </article>
+      <article>
+        <h3>{t('Experiencia empresarial', 'Business systems experience')}</h3>
+        <p>
+          {t(
+            'Antes de diseñar una pantalla, revisamos cómo se reparten las tareas, qué permisos necesita cada persona y qué información debe quedar registrada.',
+            'Before designing a screen, we look at task ownership, access permissions and records your team needs to keep.',
+          )}
+        </p>
+      </article>
+      <article>
+        <h3>{t('Diseño a tu medida', 'Design for your customers')}</h3>
+        <p>
+          {t(
+            'Partimos de tu marca y de lo que tus clientes necesitan hacer, desde conocer tus servicios hasta completar una compra.',
+            'We start with your brand and what your customers need to do, from exploring your services to completing a purchase.',
+          )}
+        </p>
+      </article>
+      <article>
+        <h3>{t('Integración con tu sistema', 'System integration')}</h3>
+        <p>
+          {t(
+            'Evaluamos cómo conectar tu web con las herramientas que ya usas para que tu equipo evite registrar los mismos datos dos veces.',
+            'We explore how to connect your website to the tools you already use so your team can avoid entering the same data twice.',
+          )}
+        </p>
+      </article>
+    </div>
+  </div>
+  <aside class="founder">
+    <div>
+      <b>Miguel Retamoso</b>
+      <span>{t('Fundador y desarrollador Full Stack', 'Founder and Full Stack Developer')}</span>
+      <div class="profile"></div>
+    </div>
+    <blockquote>
+      {t(
+        '«Llevo más de cinco años desarrollando software y sistemas empresariales. Fundé Nuvik Labs para trabajar directamente con quienes usan esas herramientas cada día.»',
+        '“I’ve spent over five years developing software and business systems. I founded Nuvik Labs to work directly with the people who use those tools every day.”',
+      )}
+    </blockquote>
+  </aside>
+</section>

@@ -1,0 +1,26 @@
+{
+  "name": "nuvik-labs",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node scripts/check.mjs",
+    "format": "prettier --write src scripts astro.config.mjs",
+    "brand": "node scripts/brand.mjs",
+    "verify": "npm run build && npm test"
+  },
+  "engines": {
+    "node": "^22.12.0 || >=24.0.0"
+  },
+  "dependencies": {
+    "astro": "6.4.8",
+    "sharp": "0.34.5"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2"
+  }
+}

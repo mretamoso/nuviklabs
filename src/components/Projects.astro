@@ -1,0 +1,66 @@
+---
+interface Props {
+  en: boolean;
+}
+const { en } = Astro.props;
+const t = (es: string, english: string) => (en ? english : es);
+const projects = [
+  {
+    name: 'GymPlus',
+    image: 'gymplus.webp',
+    width: 1536,
+    height: 1024,
+    category: t('Sitio web para un gimnasio', 'Gym website'),
+  },
+  {
+    name: 'Bruma',
+    image: 'bruma.webp',
+    width: 1254,
+    height: 1254,
+    category: t('Tienda en línea', 'Online store'),
+  },
+  {
+    name: 'BuildTrack',
+    image: 'buildtrack.webp',
+    width: 1254,
+    height: 1254,
+    category: t('Gestión de obras', 'Construction management'),
+  },
+];
+const construction = en ? '/en/projects/under-construction/' : '/proyectos/en-construccion/';
+---
+
+<section class="block wrap" id="proyectos" aria-labelledby="project-heading">
+  <div class="heading">
+    <h2 id="project-heading">{t('Próximos proyectos', 'Upcoming projects')}</h2>
+    <p>
+      {t('Estamos preparando las demos de estos proyectos.', 'We are preparing demos for these projects.')}
+    </p>
+  </div>
+  <div class="project-gallery">
+    {projects.map(({ name, image, width, height, category }) => (
+      <article class="project-card">
+        <div class="project-visual">
+          <img src={'/assets/' + image} {width} {height} loading="lazy" decoding="async" alt="" />
+          <div class="project-status">
+            <span>{t('Próximamente', 'Coming soon')}</span>
+          </div>
+        </div>
+        <h3>{name}</h3>
+        <p>{category}</p>
+        <a
+          class="link project-launch"
+          href={construction}
+          aria-label={
+            t('Explorar demo', 'Explore demo') + ' · ' + name + ' · ' + t('Próximamente', 'Coming soon')
+          }
+        >
+          {t('Explorar demo', 'Explore demo')}
+          <svg class="icon action-arrow" aria-hidden="true">
+            <use href="#arrow" />
+          </svg>
+        </a>
+      </article>
+    ))}
+  </div>
+</section>

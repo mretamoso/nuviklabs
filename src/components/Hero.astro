@@ -1,0 +1,46 @@
+---
+import { whatsapp } from '../config.js';
+interface Props {
+  en: boolean;
+}
+const { en } = Astro.props;
+const t = (es: string, english: string) => (en ? english : es);
+---
+
+<section class="hero hero-minimal home-hero" aria-labelledby="headline" data-light="eclipse">
+  <div class="ambient" aria-hidden="true">
+    <span class="eclipse-flare"></span>
+  </div>
+  <div class="wrap hero-inner">
+    <!-- prettier-ignore -->
+    <h1 id="headline">{t('De la idea al producto', 'From idea to product')}<span>.</span></h1>
+    <p>
+      {t(
+        'Diseñamos tu web y creamos herramientas para tu equipo. Desde la primera conversación, trabajas directamente con quien las desarrolla.',
+        'We design your website and build tools for your team. From the first conversation, you work directly with the developer.',
+      )}
+    </p>
+    <div class="actions">
+      <a
+        class="button quote-open"
+        aria-haspopup="dialog"
+        href={whatsapp(
+          t(
+            'Hola, Nuvik Labs. Quisiera cotizar un proyecto. ¿Qué información necesitan para preparar una propuesta?',
+            'Hi Nuvik Labs, I would like a quote for a project. What information do you need to prepare a proposal?',
+          ),
+        )}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {t('Armar mi cotización', 'Request a quote')}{' '}
+        <svg class="icon action-arrow" aria-hidden="true" focusable="false">
+          <use href="#arrow" />
+        </svg>
+      </a>
+      <a class="hero-demo-link" href="#servicios">
+        {t('Ver servicios', 'Explore services')}
+      </a>
+    </div>
+  </div>
+</section>

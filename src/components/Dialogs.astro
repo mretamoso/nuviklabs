@@ -1,0 +1,71 @@
+---
+interface Props {
+  en: boolean;
+}
+const { en } = Astro.props;
+const t = (es: string, english: string) => (en ? english : es);
+---
+
+<dialog id="service" aria-labelledby="service-title">
+  <div class="modal-top">
+    <span class="eyebrow">{t('Servicio', 'Service')}</span>
+    <button type="button" class="x" aria-label={t('Cerrar', 'Close')}>
+      ×
+    </button>
+  </div>
+  <div class="demo">
+    <svg class="service-icon" aria-hidden="true" focusable="false">
+      <use />
+    </svg>
+    <h2 id="service-title" tabindex="-1"></h2>
+    <p id="service-text"></p>
+    <ul id="scope"></ul>
+  </div>
+  <div class="real">
+    <button type="button" class="button" id="service-quote">
+      {t('Armar mi cotización', 'Request a quote')}
+    </button>
+    <a class="link" id="service-contact" target="_blank" rel="noopener noreferrer">
+      {t('Consultar por WhatsApp', 'Chat on WhatsApp')}
+      <svg class="icon action-arrow" aria-hidden="true" focusable="false">
+        <use href="#arrow" />
+      </svg>
+    </a>
+  </div>
+</dialog>
+<dialog id="quote" aria-labelledby="qtitle">
+  <div class="modal-top">
+    <span class="eyebrow">{t('Cotización por proyecto', 'Project quote')}</span>
+    <button class="x" aria-label={t('Cerrar', 'Close')} autofocus>
+      ×
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true">
+    <div></div>
+  </div>
+  <div class="demo">
+    <span id="num"></span>
+    <h2 id="qtitle" tabindex="-1"></h2>
+    <div id="inputs"></div>
+  </div>
+  <div class="real">
+    <p id="send-note" hidden>
+      {t(
+        'Nuvik Labs lo recibirá cuando pulses Enviar en WhatsApp.',
+        'Nuvik Labs receives it when you press Send in WhatsApp.',
+      )}
+    </p>
+    <button class="secondary" id="prev">
+      {t('Atrás', 'Back')}
+    </button>
+    <button class="button" id="next">
+      {t('Continuar', 'Continue')}
+    </button>
+    <a class="button" id="send" aria-describedby="send-note" hidden target="_blank" rel="noopener noreferrer">
+      <svg class="icon" aria-hidden="true">
+        <use href="#wa" />
+      </svg>
+      {t('Abrir WhatsApp', 'Open WhatsApp')}
+    </a>
+  </div>
+</dialog>

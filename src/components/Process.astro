@@ -1,0 +1,78 @@
+---
+interface Props {
+  en: boolean;
+}
+const { en } = Astro.props;
+const t = (es: string, english: string) => (en ? english : es);
+---
+
+<section class="block wrap split" id="estudio">
+  <div>
+    <!-- prettier-ignore -->
+    <h2>{t('Cómo trabajamos', 'How we work')}</h2>
+    <p>
+      {t(
+        'Desde la primera conversación hasta el lanzamiento, sabrás qué estamos construyendo y cuándo podrás probarlo.',
+        'From the first conversation to launch, you’ll know what we are building and when you can try it.',
+      )}
+    </p>
+    <button class="link quote-open" aria-haspopup="dialog">
+      {t('Armar mi cotización', 'Request a quote')}{' '}
+      <svg class="icon action-arrow" aria-hidden="true" focusable="false">
+        <use href="#arrow" />
+      </svg>
+    </button>
+  </div>
+  <ol class="steps">
+    <li>
+      <h3>{t('Descubrimiento', 'Discovery')}</h3>
+      <p>
+        {t(
+          'Nos cuentas qué quieres mejorar, quién usará el producto y cómo trabaja tu equipo hoy.',
+          'Tell us what you want to improve, who will use the product and how your team works today.',
+        )}
+      </p>
+    </li>
+    <li>
+      <h3>{t('Propuesta y planificación', 'Proposal and planning')}</h3>
+      <p>
+        {t(
+          'Recibes el alcance, las entregas, el costo y los plazos. Acordamos qué resolver primero.',
+          'Get a clear scope, deliverables, cost and timeline. We agree on what to tackle first.',
+        )}
+      </p>
+    </li>
+    <li>
+      <h3>{t('Diseño y prototipado', 'Design and prototyping')}</h3>
+      <p>
+        {t(
+          'Pruebas las pantallas principales y ajustamos el recorrido contigo antes de programar.',
+          'Try the main screens and refine the flow with us before we start coding.',
+        )}
+      </p>
+    </li>
+    <li>
+      <h3>{t('Desarrollo y pruebas', 'Development and testing')}</h3>
+      <p>
+        {t(
+          'Construimos por etapas. Validamos las funciones y las integraciones con situaciones de tu negocio.',
+          'We build in stages and test features and integrations with real business scenarios.',
+        )}
+      </p>
+    </li>
+    <li>
+      <h3>{t('Lanzamiento y acompañamiento', 'Launch and support')}</h3>
+      <p>
+        {t(
+          'Publicamos el producto y te enseñamos a usarlo. La garantía se define en la propuesta y el mantenimiento es opcional.',
+          'We launch the product and show you how to use it. The proposal defines the warranty period. Maintenance is optional.',
+        )}
+      </p>
+    </li>
+  </ol>
+</section>
+<section class="block wrap" id="testimonios" hidden>
+  <!-- prettier-ignore -->
+  <h2>{t('Lo que dicen nuestros clientes', 'From our clients')}</h2>
+  <div id="quotes"></div>
+</section>

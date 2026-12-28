@@ -1,0 +1,62 @@
+---
+interface Props {
+  en: boolean;
+}
+const { en } = Astro.props;
+const t = (es: string, english: string) => (en ? english : es);
+---
+
+<section class="block wrap split" id="preguntas">
+  <div>
+    <h2>{t('Preguntas frecuentes', 'Frequently asked questions')}</h2>
+  </div>
+  <div class="faq">
+    <details>
+      <summary>{t('¿Cómo calculan el precio del proyecto?', 'How do you price a project?')}</summary>
+      <p>
+        {t(
+          'Consideramos las funcionalidades, las integraciones y el contenido disponible. La propuesta detalla qué incluye el desarrollo y qué gastos recurrentes tendrías, como alojamiento o uso de servicios externos.',
+          'We consider features, integrations and available content. The proposal lists what is included and recurring costs such as hosting or third-party services.',
+        )}
+      </p>
+    </details>
+    <details>
+      <summary>{t('¿Cuánto tarda el desarrollo?', 'How long does development take?')}</summary>
+      <p>
+        {t(
+          'El plazo depende de las pantallas, el contenido disponible y las conexiones con otros sistemas. Antes de empezar acordamos fechas para el prototipo, las pruebas y el lanzamiento.',
+          'It depends on the number of screens, available content and system integrations. We agree on dates for the prototype, testing and launch before starting.',
+        )}
+      </p>
+    </details>
+    <details>
+      <summary>
+        {t('¿Pueden trabajar con mi sistema actual?', 'Can you work with my existing system?')}
+      </summary>
+      <p>
+        {t(
+          'Sí. Primero revisamos qué herramientas utilizas y qué integraciones permiten. Con esa información definimos qué se puede conservar y qué conviene cambiar.',
+          'Yes. We review your current tools and available integrations, then decide what to keep or change.',
+        )}
+      </p>
+    </details>
+    <details>
+      <summary>{t('¿Qué tareas puedo automatizar con IA?', 'What can I automate with AI?')}</summary>
+      <p>
+        {t(
+          'Podemos clasificar correos, extraer datos de facturas o resumir solicitudes. Para cotizar, cuéntanos qué tarea repites, cuántas veces la haces y qué herramientas usas. Puedes describir el proceso sin compartir documentos de clientes.',
+          'Examples include sorting emails, extracting invoice data and summarizing requests. Tell us about the task, how often you repeat it and what tools you use. You can describe it without sharing client files.',
+        )}
+      </p>
+    </details>
+    <details>
+      <summary>{t('¿Qué pasa después del lanzamiento?', 'What happens after launch?')}</summary>
+      <p>
+        {t(
+          'La propuesta indica el plazo de garantía para corregir errores de lo entregado. Puedes contratar mantenimiento opcional. Las funciones nuevas se cotizan por separado.',
+          'The proposal defines the warranty period for fixing bugs in the delivered work. Maintenance is optional. We quote new features separately.',
+        )}
+      </p>
+    </details>
+  </div>
+</section>

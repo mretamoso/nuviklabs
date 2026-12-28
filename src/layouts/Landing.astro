@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import Head from '../components/Head.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Agency from '../components/Agency.astro';
+import Process from '../components/Process.astro';
+import Technology from '../components/Technology.astro';
+import FAQ from '../components/FAQ.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import Dialogs from '../components/Dialogs.astro';
+interface Props {
+  en?: boolean;
+}
+const { en = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang={en ? 'en' : 'es-PE'}>
+  <head>
+    <Head en={en} />
+  </head>
+  <body id="inicio">
+    <Header en={en} />
+    <main id="contenido">
+      <Hero en={en} />
+      <Services en={en} />
+      <Agency en={en} />
+      <Process en={en} />
+      <Technology en={en} />
+      <FAQ en={en} />
+      <Contact en={en} />
+    </main>
+    <Footer en={en} />
+    <Dialogs en={en} />
+    <script src="../scripts/app.js"></script>
+  </body>
+</html>
