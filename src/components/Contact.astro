@@ -33,11 +33,8 @@ const t = (es: string, english: string) => (en ? english : es);
       </svg>
       {t('Escribir por WhatsApp', 'Chat on WhatsApp')}
     </a>
-    <button class="secondary quote-open" aria-haspopup="dialog">
-      {t('Armar mi cotización', 'Request a quote')}{' '}
-      <svg class="icon action-arrow" aria-hidden="true" focusable="false">
-        <use href="#arrow" />
-      </svg>
+    <button type="button" class="secondary quote-open contact-quote" aria-haspopup="dialog">
+      {t('Armar mi cotización', 'Request a quote')}
     </button>
   </div>
   <div class="contacts"></div>

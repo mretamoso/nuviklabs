@@ -98,9 +98,16 @@ for (const [path, lang, headline] of [
   for (const [article] of services.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)) {
     assert.equal((article.match(/class="service-open"/g) || []).length, 1);
     assert.match(article, /<use href="#service-/);
+    assert.match(article, /class="service-plus"/);
   }
   assert.equal((services.match(/<button\b/g) || []).length, 4);
   assert.match(services, /<a class="button quote-open"/);
+  assert.doesNotMatch(services, /action-arrow/);
+  const hero = html.match(/<section[^>]*class="hero hero-minimal home-hero"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.doesNotMatch(hero, /action-arrow/);
+  const contact = html.match(/<section[^>]*id="contacto"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.match(contact, /class="secondary quote-open contact-quote"/);
+  assert.doesNotMatch(contact, /action-arrow/);
   assert.match(services, lang === 'en' ? /Request a quote/ : /Cotizar un proyecto/);
   assert.doesNotMatch(html, /class="project-card"|#proyectos|blackbox|bookings?|reservas?|servicios\.webp/i);
   const construction = lang === 'en' ? '/en/projects/under-construction/' : '/proyectos/en-construccion/';

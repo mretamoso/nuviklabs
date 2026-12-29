@@ -71,7 +71,7 @@ const services = [
           aria-label={t('Ver detalles de ', 'View details for ') + service.title}
           hidden
         >
-          <span aria-hidden="true">+</span>
+          <span class="service-plus" aria-hidden="true"></span>
         </button>
       </article>
     ))}
@@ -89,10 +89,7 @@ const services = [
       target="_blank"
       rel="noopener noreferrer"
     >
-      {t('Cotizar un proyecto', 'Request a quote')}{' '}
-      <svg class="icon action-arrow" aria-hidden="true" focusable="false">
-        <use href="#arrow" />
-      </svg>
+      {t('Cotizar un proyecto', 'Request a quote')}
     </a>
   </div>
 </section>
